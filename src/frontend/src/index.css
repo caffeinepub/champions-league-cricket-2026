@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    /* Deep forest green */
+    --forest-green: 0.28 0.09 155;
+    /* Gold accent */
+    --gold: 0.74 0.13 85;
+    /* Off-white background */
+    --offwhite: 0.975 0.005 90;
+    /* Silver */
+    --silver: 0.76 0.01 250;
+    /* Bronze */
+    --bronze: 0.62 0.1 55;
+
+    --background: 0.975 0.005 90;
+    --foreground: 0.18 0.05 155;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.05 155;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.05 155;
+    --primary: 0.28 0.09 155;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.74 0.13 85;
+    --secondary-foreground: 0.18 0 0;
+    --muted: 0.95 0.005 90;
+    --muted-foreground: 0.5 0.02 155;
+    --accent: 0.74 0.13 85;
+    --accent-foreground: 0.18 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.01 155;
+    --input: 0.88 0.01 155;
+    --ring: 0.74 0.13 85;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.6 0.18 145 / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 12px oklch(0.6 0.18 145 / 0);
+  }
+}
+
+.whatsapp-pulse {
+  animation: whatsapp-pulse 2s ease-in-out infinite;
+}
